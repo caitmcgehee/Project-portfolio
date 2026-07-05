@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caitlyn McGehee — Project Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1f2420;
+    --paper: #f2efe6;
+    --paper-raised: #ffffff;
+    --line: #d8d2c2;
+    --rust: #a8572c;
+    --rust-dim: #c98a5e;
+    --teal: #2f5d54;
+    --muted: #6b6558;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.5;
+  }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    border-bottom: 1px solid var(--line);
+    padding: 72px 0 40px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 18px;
+  }
+
+  h1.name {
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .role-line {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 620px;
+    margin-bottom: 36px;
+  }
+
+  .ledger-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+  }
+
+  .ledger-cell {
+    padding: 18px 20px 4px 0;
+    border-right: 1px solid var(--line);
+  }
+  .ledger-cell:last-child { border-right: none; }
+
+  .ledger-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--teal);
+  }
+
+  .ledger-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ---------- Filter ---------- */
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    padding: 28px 0 10px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 8px 16px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .filter-btn:hover { border-color: var(--rust); color: var(--rust); }
+
+  .filter-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ---------- Project entries ---------- */
+  .ledger {
+    padding-bottom: 60px;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+    transition: opacity 0.2s ease;
+  }
+
+  .entry.hidden { display: none; }
+
+  .entry-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    align-self: start;
+    padding-top: 4px;
+  }
+
+  .entry-tag.fsp { color: var(--teal); }
+  .entry-tag.sca { color: var(--rust); }
+  .entry-tag.tb { color: #6b4fa0; }
+  .entry-tag.hec { color: #b5883a; }
+
+  .entry-tag .dates {
+    display: block;
+    color: var(--muted);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 6px;
+    font-size: 11px;
+  }
+
+  .entry-title {
+    font-family: 'Newsreader', serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    margin: 0 0 4px;
+  }
+
+  .entry-customer {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .entry-customer strong { color: var(--ink); font-weight: 500; }
+
+  .entry-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .entry-block h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+
+  .entry-block p {
+    margin: 0;
+    font-size: 14.5px;
+  }
+
+  .entry-block.results p {
+    color: var(--ink);
+  }
+
+  .entry-block.results {
+    background: var(--paper-raised);
+    padding: 14px 16px;
+    border-left: 2px solid var(--rust);
+  }
+
+  @media (max-width: 640px) {
+    .ledger-strip { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
+    .ledger-cell:nth-child(2) { border-right: none; }
+    .entry { grid-template-columns: 1fr; gap: 10px; }
+    .entry-block { grid-template-columns: 1fr; }
+  }
+
+  footer {
+    padding: 30px 0 60px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Project Portfolio</div>
+    <h1 class="name">Caitlyn McGehee</h1>
+    <p class="role-line">IT &amp; portfolio project management, from enterprise systems to large-scale industry events. A record of the work, in the numbers behind it.</p>
+
+    <div class="ledger-strip">
+      <div class="ledger-cell">
+        <div class="ledger-num">11</div>
+        <div class="ledger-label">Projects delivered</div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-num">$220K+</div>
+        <div class="ledger-label">Net annual savings</div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-num">16,250</div>
+        <div class="ledger-label">Largest audience reached</div>
+      </div>
+      <div class="ledger-cell">
+        <div class="ledger-num">2022–26</div>
+        <div class="ledger-label">Active range</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="filter-row">
+    <button class="filter-btn active" data-filter="all">All projects</button>
+    <button class="filter-btn" data-filter="fsp">Flagship Pioneering — IT &amp; portfolio</button>
+    <button class="filter-btn" data-filter="sca">Specialty Coffee Association — Industry events</button>
+    <button class="filter-btn" data-filter="tb">The Thought Bureau</button>
+    <button class="filter-btn" data-filter="hec">Holloway Event Co</button>
+  </div>
+
+  <div class="ledger" id="ledger"></div>
+
+  <footer>Compiled portfolio · updated 2026</footer>
+</div>
+
+<script>
+const projects = [
+  {
+    company: "fsp",
+    title: "Task Management Platform POC",
+    dates: "Nov 2022",
+    customer: "Office of CEO (8)",
+    processes: "Designed and tested task management workflows; built governance structure for executive-level tracking; evaluated tool scalability.",
+    results: "Delivered proof of concept that informed enterprise project and task management strategy."
+  },
+  {
+    company: "fsp",
+    title: "IT Portfolio Buildout & Optimization",
+    dates: "2024 – 2025",
+    customer: "IT Team + PM Contractors (32)",
+    processes: "Built portfolio structure in Wrike; defined full project lifecycle; created project intake process; developed dashboards and reporting frameworks; enforced governance standards.",
+    results: "Established first centralized IT portfolio supporting 50–75 projects, achieving a 100% increase in visibility and enabling standardized, data-driven reporting."
+  },
+  {
+    company: "fsp",
+    title: "Portfolio Operations",
+    dates: "May 2025 – Feb 2026",
+    customer: "IT Team (25)",
+    processes: "Led weekly PPM communications; prepared and facilitated portfolio review meetings; developed automated reporting; conducted monthly audits; trained PMs.",
+    results: "Onboarded 15 PMs (6 FTE, 9 contractors); maintained accurate data across up to 32 concurrent projects; identified resource gaps in Infrastructure & Operations, leading to 2 new hires."
+  },
+  {
+    company: "fsp",
+    title: "Printer Transition",
+    dates: "2024 – 2026",
+    customer: "Enterprise (1,200)",
+    processes: "Coordinated multi-location vendor transition across 4 offices; managed lease exit strategy; tracked asset replacement (40 lease releases, 15 purchases); aligned stakeholders across multi-year contracts.",
+    results: "Delivered ~$220K net annual savings ($250K savings minus $30K buyout) with no major disruption, optimizing enterprise print strategy."
+  },
+  {
+    company: "fsp",
+    title: "OGT Tactical Workload Discovery & Playbook",
+    dates: "Sept 2025 – Feb 2026",
+    customer: "IT Team (25) + Enterprise Impact (300)",
+    processes: "Built cross-functional workload tracking framework for Operational Growth Transition (OGT); facilitated weekly traffic meetings; developed operational playbook; implemented structured task tracking.",
+    results: "Supported execution of 4 OGTs; delivered a repeatable operational model; transitioned ownership to BRM for ongoing use (~6 projected annually)."
+  },
+  {
+    company: "fsp",
+    title: "IT Site Revamp",
+    dates: "Jan – Apr 2026",
+    customer: "Enterprise (1,200)",
+    processes: "Led a content audit of 32 pages; streamlined, archived, and rebuilt site structure; created domain-based landing pages; coordinated cross-functional stakeholders; implemented governance for ongoing maintenance.",
+    results: "Delivered an improved IT site with 7 migrated and 10 new pages, enhancing user experience by prioritizing top actions like help desk ticket submission and security incident reporting."
+  },
+  {
+    company: "fsp",
+    title: "Internal IT Documentation Repository",
+    dates: "Feb – May 2026",
+    customer: "IT Team & Service Desk (32)",
+    processes: "Designed, implemented, and trained the team on a centralized documentation repository; established file naming conventions; migrated content from multiple sources; drove adoption through training.",
+    results: "Consolidated 4+ knowledge sources into one system, adopted by 32 users, improving security, reducing information silos, and increasing service desk efficiency."
+  },
+  {
+    company: "sca",
+    title: "Re:co Spotlight Facilitated Meeting",
+    dates: "Feb – May 2026",
+    customer: "Industry Leaders (50)",
+    processes: "Led end-to-end planning and execution of a high-engagement industry session; ensured seamless onsite delivery through detailed preplanning and stakeholder alignment.",
+    results: "Delivered the event $12K under budget, enabling 3 scientists and 5 industry leaders to deliver high-impact content that influenced coffee marketing strategy."
+  },
+  {
+    company: "sca",
+    title: "Green Coffee Connect",
+    dates: "Feb – May 2026",
+    customer: "Show Attendees (16,250)",
+    processes: "Planned and executed an inclusive networking and learning experience; managed speaker coordination; designed space for informal collaboration and knowledge-sharing; trained and coordinated volunteers.",
+    results: "Supported engagement across a large-scale attendee base, managing 12 speakers, 1 SME, and 3 executive stakeholders, scaled through 36 volunteers over a 3-day event."
+  },
+  {
+    company: "sca",
+    title: "Coffee Business Lounge",
+    dates: "Feb – May 2026",
+    customer: "C-Level Attendees (300)",
+    processes: "Designed and executed a high-impact networking environment for buyers, sellers, and industry leaders; optimized space for business conversations; trained volunteer support staff.",
+    results: "Delivered a premium ~750 sq ft executive space on a $1K budget, supporting high-value networking and enhancing attendee experience through structured environment and staffing."
+  },
+  {
+    company: "tb",
+    title: "SaaS Workflow Customization for Inbound Job Intake",
+    dates: "July 2022",
+    customer: "Marketing firm (client)",
+    processes: "Assessed the firm's inbound job intake process and configured a SaaS platform to support end-to-end workflow, from first contact through active work to completion.",
+    results: "Replaced an ad hoc intake process with a structured system spanning intake, active-work tracking (kanban), and archival, giving the firm a repeatable operational workflow."
+  },
+  {
+    company: "hec",
+    title: "Operational Documentation & Onboarding System",
+    dates: "Aug – Oct 2022",
+    customer: "Confidential client (event management agency)",
+    processes: "Designed and authored a company-wide process and procedures handbook for a growing event management agency, translating undocumented institutional knowledge into a structured, repeatable reference.",
+    results: "Converted tribal knowledge into a durable onboarding and training asset, reducing ramp-up time for future hires and formalizing company culture expectations for the first time."
+  }
+];
+
+const companyNames = {
+  fsp: "Flagship Pioneering, LLC",
+  sca: "Specialty Coffee Association",
+  tb: "The Thought Bureau",
+  hec: "Holloway Event Co"
+};
+
+const ledger = document.getElementById('ledger');
+
+function render(filter) {
+  ledger.innerHTML = '';
+  projects.forEach(p => {
+    const entry = document.createElement('div');
+    entry.className = 'entry';
+    if (filter !== 'all' && p.company !== filter) entry.classList.add('hidden');
+    entry.innerHTML = `
+      <div class="entry-tag ${p.company}">
+        ${companyNames[p.company]}
+        <span class="dates">${p.dates}</span>
+      </div>
+      <div>
+        <h3 class="entry-title">${p.title}</h3>
+        <div class="entry-customer"><strong>Scope:</strong> ${p.customer}</div>
+        <div class="entry-block">
+          <div>
+            <h4>Processes implemented</h4>
+            <p>${p.processes}</p>
+          </div>
+          <div class="results">
+            <h4>Results</h4>
+            <p>${p.results}</p>
+          </div>
+        </div>
+      </div>
+    `;
+    ledger.appendChild(entry);
+  });
+}
+
+render('all');
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render(btn.dataset.filter);
+  });
+});
+</script>
+
+</body>
+</html>
